@@ -30,22 +30,6 @@ Qiskit Components
     `Qiskit Aer <https://qiskit.github.io/qiskit-aer/>`__ provides high-performance simulators for
     the quantum circuits constructed within Qiskit.
 
-.. py:data:: HAS_IBMQ
-
-    The :mod:`Qiskit IBMQ Provider <qiskit.providers.ibmq>` is used for accessing IBM Quantum
-    hardware in the IBM cloud.
-
-.. py:data:: HAS_IGNIS
-
-    :mod:`Qiskit Ignis <qiskit.ignis>` provides tools for quantum hardware verification, noise
-    characterization, and error correction.
-
-.. py:data:: HAS_TOQM
-
-    `Qiskit TOQM <https://github.com/qiskit-toqm/qiskit-toqm>`__ provides transpiler passes
-    for the `Time-optimal Qubit mapping algorithm <https://doi.org/10.1145/3445814.3446706>`__.
-
-
 External Python Libraries
 -------------------------
 
@@ -67,13 +51,6 @@ External Python Libraries
     problems.  It is required for calculating diamond norms with
     :func:`.quantum_info.diamond_norm`.
 
-.. py:data:: HAS_DOCPLEX
-
-    `IBM Decision Optimization CPLEX Modelling
-    <https://ibmdecisionoptimization.github.io/docplex-doc/>`__ is a library for prescriptive
-    analysis.  Like CPLEX, this is no longer used by Qiskit, but it was historically and the
-    optional remains for backwards compatibility.
-
 .. py:data:: HAS_FIXTURES
 
     The test suite has additional features that are available if the optional `fixtures
@@ -84,21 +61,6 @@ External Python Libraries
 
     If `the IPython kernel <https://ipython.org/>`__ is available, certain additional
     visualizations and line magics are made available.
-
-.. py:data:: HAS_IPYWIDGETS
-
-    Monitoring widgets for jobs running on external backends can be provided if `ipywidgets
-    <https://ipywidgets.readthedocs.io/en/latest/>`__ is available.
-
-.. py:data:: HAS_JAX
-
-    Some methods of gradient calculation within :mod:`.opflow.gradients` require `JAX
-    <https://github.com/google/jax>`__ for autodifferentiation.
-
-.. py:data:: HAS_JUPYTER
-
-    Some of the tests require a complete `Jupyter <https://jupyter.org/>`__ installation to test
-    interactivity features.
 
 .. py:data:: HAS_MATPLOTLIB
 
@@ -130,12 +92,6 @@ External Python Libraries
 
     For some graph visualizations, Qiskit uses `pydot <https://github.com/pydot/pydot>`__ as an
     interface to GraphViz (see :data:`HAS_GRAPHVIZ`).
-
-.. py:data:: HAS_PYGMENTS
-
-    Pygments is a code highlighter and formatter used by many environments that involve rich
-    display of code blocks, including Sphinx and Jupyter.  Qiskit uses this when producing rich
-    output for these environments.
 
 .. py:data:: HAS_PYLATEX
 
@@ -191,12 +147,6 @@ External Python Libraries
     `testtools <https://pypi.org/project/testtools/>`__ library is installed.  This is generally
     only needed for Qiskit developers.
 
-.. py:data:: HAS_TWEEDLEDUM
-
-    `Tweedledum <https://github.com/boschmitt/tweedledum>`__ is an extension library for
-    synthesis and optimization of circuits that may involve classical oracles. In the past
-    Qiskit's :class:`.PhaseOracle` used this but it is no longer used by Qiskit.
-
 .. py:data:: HAS_Z3
 
     `Z3 <https://github.com/Z3Prover/z3>`__ is a theorem prover, used in the
@@ -222,6 +172,76 @@ External Command-Line Tools
     ``pdftocairo`` tool.  This is part of the `Poppler suite of PDF tools
     <https://poppler.freedesktop.org/>`__.
 
+Deprecated Testers
+------------------
+
+Qiskit does not use the following testers.  They are deprecated as of Qiskit 2.7 and will be
+removed in Qiskit 3.0.  If you need one of them, define your own :class:`.LazyImportTester`.
+
+.. py:data:: HAS_DOCPLEX
+
+    .. deprecated:: 2.7
+
+    `IBM Decision Optimization CPLEX Modelling
+    <https://ibmdecisionoptimization.github.io/docplex-doc/>`__ is a library for prescriptive
+    analysis.
+
+.. py:data:: HAS_IBMQ
+
+    .. deprecated:: 2.7
+
+    The Qiskit IBMQ Provider (``qiskit-ibmq-provider``) is a retired package for accessing IBM
+    Quantum hardware in the IBM cloud.
+
+.. py:data:: HAS_IGNIS
+
+    .. deprecated:: 2.7
+
+    Qiskit Ignis (``qiskit-ignis``) is a retired package of tools for quantum hardware
+    verification, noise characterization, and error correction.
+
+.. py:data:: HAS_IPYWIDGETS
+
+    .. deprecated:: 2.7
+
+    `ipywidgets <https://ipywidgets.readthedocs.io/en/latest/>`__ is a library of interactive
+    widgets for Jupyter notebooks.
+
+.. py:data:: HAS_JAX
+
+    .. deprecated:: 2.7
+
+    `JAX <https://github.com/jax-ml/jax>`__ is a library for array computation with
+    autodifferentiation.
+
+.. py:data:: HAS_JUPYTER
+
+    .. deprecated:: 2.7
+
+    `Jupyter <https://jupyter.org/>`__ is an interactive computing environment.  This tester
+    requires a complete installation, including ``nbformat`` and ``nbconvert``.
+
+.. py:data:: HAS_PYGMENTS
+
+    .. deprecated:: 2.7
+
+    `Pygments <https://pygments.org/>`__ is a code highlighter and formatter used by many
+    environments that involve rich display of code blocks, including Sphinx and Jupyter.
+
+.. py:data:: HAS_TOQM
+
+    .. deprecated:: 2.7
+
+    `Qiskit TOQM <https://github.com/qiskit-toqm/qiskit-toqm>`__ provides transpiler passes
+    for the `Time-optimal Qubit mapping algorithm <https://doi.org/10.1145/3445814.3446706>`__.
+
+.. py:data:: HAS_TWEEDLEDUM
+
+    .. deprecated:: 2.7
+
+    `Tweedledum <https://github.com/boschmitt/tweedledum>`__ is an extension library for
+    synthesis and optimization of circuits that might involve classical oracles.
+
 
 Lazy Checker Classes
 ====================
@@ -245,7 +265,9 @@ from :mod:`.utils` directly if required, such as::
 # `pyproject.toml` as well.
 
 import logging as _logging
+import warnings as _warnings
 
+from .deprecation import _write_deprecation_msg
 from .lazy_tester import (
     LazyImportTester as _LazyImportTester,
     LazySubprocessTester as _LazySubprocessTester,
@@ -258,17 +280,6 @@ HAS_AER = _LazyImportTester(
     name="Qiskit Aer",
     install="pip install qiskit-aer",
 )
-HAS_IBMQ = _LazyImportTester(
-    "qiskit.providers.ibmq",
-    name="IBMQ Provider",
-    install="pip install qiskit-ibmq-provider",
-)
-HAS_IGNIS = _LazyImportTester(
-    "qiskit.ignis",
-    name="Qiskit Ignis",
-    install="pip install qiskit-ignis",
-)
-HAS_TOQM = _LazyImportTester("qiskit_toqm", name="Qiskit TOQM", install="pip install qiskit-toqm")
 
 HAS_CONSTRAINT = _LazyImportTester(
     "constraint",
@@ -282,20 +293,8 @@ HAS_CPLEX = _LazyImportTester(
     msg="This may not be possible for all Python versions and OSes",
 )
 HAS_CVXPY = _LazyImportTester("cvxpy", install="pip install cvxpy")
-HAS_DOCPLEX = _LazyImportTester(
-    {"docplex": (), "docplex.mp.model": ("Model",)},
-    install="pip install docplex",
-    msg="This may not be possible for all Python versions and OSes",
-)
 HAS_FIXTURES = _LazyImportTester("fixtures", install="pip install fixtures")
 HAS_IPYTHON = _LazyImportTester("IPython", install="pip install ipython")
-HAS_IPYWIDGETS = _LazyImportTester("ipywidgets", install="pip install ipywidgets")
-HAS_JAX = _LazyImportTester(
-    {"jax": ("grad", "jit"), "jax.numpy": ()},
-    name="jax",
-    install="pip install jax",
-)
-HAS_JUPYTER = _LazyImportTester(["jupyter", "nbformat", "nbconvert"], install="pip install jupyter")
 HAS_MATPLOTLIB = _LazyImportTester(
     ("matplotlib.patches", "matplotlib.pyplot"),
     name="matplotlib",
@@ -306,7 +305,6 @@ HAS_NETWORKX = _LazyImportTester("networkx", install="pip install networkx")
 HAS_NLOPT = _LazyImportTester("nlopt", name="NLopt Optimizer", install="pip install nlopt")
 HAS_PIL = _LazyImportTester("PIL.Image", name="pillow", install="pip install pillow")
 HAS_PYDOT = _LazyImportTester("pydot", install="pip install pydot")
-HAS_PYGMENTS = _LazyImportTester("pygments", install="pip install pygments")
 HAS_PYLATEX = _LazyImportTester(
     {
         "pylatexenc.latex2text": ("LatexNodes2Text",),
@@ -333,7 +331,6 @@ HAS_SQSNOBFIT = _LazyImportTester("SQSnobFit", install="pip install SQSnobFit")
 HAS_SYMENGINE = _LazyImportTester("symengine", install="pip install symengine<0.14")
 HAS_SYMPY = _LazyImportTester("sympy", install="pip install sympy")
 HAS_TESTTOOLS = _LazyImportTester("testtools", install="pip install testtools")
-HAS_TWEEDLEDUM = _LazyImportTester("tweedledum", install="pip install tweedledum")
 HAS_Z3 = _LazyImportTester("z3", install="pip install z3-solver")
 
 HAS_GRAPHVIZ = _LazySubprocessTester(
@@ -353,3 +350,53 @@ HAS_PDFTOCAIRO = _LazySubprocessTester(
     ("pdftocairo", "-v"),
     msg="This is part of the 'poppler' set of PDF utilities",
 )
+
+_DEPRECATED_TESTERS = {
+    "HAS_DOCPLEX": _LazyImportTester(
+        {"docplex": (), "docplex.mp.model": ("Model",)},
+        install="pip install docplex",
+        msg="This may not be possible for all Python versions and OSes",
+    ),
+    "HAS_IBMQ": _LazyImportTester(
+        "qiskit.providers.ibmq",
+        name="IBMQ Provider",
+        install="pip install qiskit-ibmq-provider",
+    ),
+    "HAS_IGNIS": _LazyImportTester(
+        "qiskit.ignis",
+        name="Qiskit Ignis",
+        install="pip install qiskit-ignis",
+    ),
+    "HAS_IPYWIDGETS": _LazyImportTester("ipywidgets", install="pip install ipywidgets"),
+    "HAS_JAX": _LazyImportTester(
+        {"jax": ("grad", "jit"), "jax.numpy": ()},
+        name="jax",
+        install="pip install jax",
+    ),
+    "HAS_JUPYTER": _LazyImportTester(
+        ["jupyter", "nbformat", "nbconvert"], install="pip install jupyter"
+    ),
+    "HAS_PYGMENTS": _LazyImportTester("pygments", install="pip install pygments"),
+    "HAS_TOQM": _LazyImportTester(
+        "qiskit_toqm", name="Qiskit TOQM", install="pip install qiskit-toqm"
+    ),
+    "HAS_TWEEDLEDUM": _LazyImportTester("tweedledum", install="pip install tweedledum"),
+}
+
+
+def __getattr__(name):
+    if (tester := _DEPRECATED_TESTERS.get(name)) is not None:
+        msg, category = _write_deprecation_msg(
+            deprecated_entity=f"``qiskit.utils.optionals.{name}``",
+            package_name="Qiskit",
+            since="2.7",
+            pending=False,
+            additional_msg=(
+                "Qiskit does not use this dependency. "
+                "If you need it, define your own ``qiskit.utils.LazyImportTester``."
+            ),
+            removal_timeline="in Qiskit 3.0",
+        )
+        _warnings.warn(msg, category=category, stacklevel=2)
+        return tester
+    raise AttributeError(f"module {__name__!r} has no attribute {name!r}")

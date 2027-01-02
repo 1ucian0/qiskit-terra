@@ -435,3 +435,44 @@ class TestLazyDependencyTester(QiskitTestCase):
         """Catch programmer errors with no command to test."""
         with self.assertRaises(ValueError):
             LazySubprocessTester([])
+
+
+@ddt.ddt
+class TestDeprecatedOptionals(QiskitTestCase):
+    """Tests of the deprecated testers in ``qiskit.utils.optionals``."""
+
+    @ddt.data(
+        "HAS_DOCPLEX",
+        "HAS_IBMQ",
+        "HAS_IGNIS",
+        "HAS_IPYWIDGETS",
+        "HAS_JAX",
+        "HAS_JUPYTER",
+        "HAS_PYGMENTS",
+        "HAS_TOQM",
+        "HAS_TWEEDLEDUM",
+    )
+    def test_access_warns(self, name):
+        """Check that accessing a deprecated tester warns and returns the same tester."""
+        from qiskit.utils import optionals
+
+        with self.assertWarnsRegex(DeprecationWarning, rf"qiskit\.utils\.optionals\.{name}"):
+            first = getattr(optionals, name)
+        with self.assertWarns(DeprecationWarning):
+            second = getattr(optionals, name)
+        self.assertIsInstance(first, LazyImportTester)
+        self.assertIs(first, second)
+
+    def test_from_import_warns(self):
+        """Check that ``from ... import`` of a deprecated tester warns."""
+        with self.assertWarns(DeprecationWarning):
+            from qiskit.utils.optionals import HAS_JAX
+
+        self.assertIsInstance(HAS_JAX, LazyImportTester)
+
+    def test_unknown_attribute_raises(self):
+        """Check that an unknown attribute still raises ``AttributeError``."""
+        from qiskit.utils import optionals
+
+        with self.assertRaises(AttributeError):
+            _ = optionals.HAS_NOT_A_REAL_TESTER

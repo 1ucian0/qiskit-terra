@@ -1,0 +1,17 @@
+---
+deprecations_misc:
+  - |
+    The following testers in :mod:`qiskit.utils.optionals` are deprecated and will be removed in
+    Qiskit 3.0, because Qiskit does not use the dependencies that they test for:
+
+    * ``HAS_DOCPLEX``
+    * ``HAS_IBMQ``
+    * ``HAS_IGNIS``
+    * ``HAS_IPYWIDGETS``
+    * ``HAS_JAX``
+    * ``HAS_JUPYTER``
+    * ``HAS_PYGMENTS``
+    * ``HAS_TOQM``
+    * ``HAS_TWEEDLEDUM``
+
+    If you need one of these testers, define your own :class:`.LazyImportTester`.
